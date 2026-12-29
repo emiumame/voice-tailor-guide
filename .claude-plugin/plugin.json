@@ -1,7 +1,7 @@
 {
   "name": "voice-tailor-guide",
   "displayName": "Voice Tailor Guide",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Helps you bring an AI voice closer to your own voice and way of speaking, without making any audio itself: you bring takes from the voice tool you use, Claude compares them with your own reading sentence by sentence (reading, pitch movement, pauses, speed, sentence endings), tells you exactly what to change in your tool, and keeps your preferences in a sheet you fill in. Works in any language.",
   "author": {
     "name": "asaame art design"

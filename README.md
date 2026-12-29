@@ -23,9 +23,7 @@ It works in any language. Claude checks the rise and fall of pitch through how y
 
 ## What it runs and sends
 
-- The plugin contains no script files. It contains the full source of one small Python program, as a readable code block in Markdown: `skills/compare-voices/references/measure-voice-code.md`.
-- When you use it, Claude saves that code to a file in its own working folder and runs it there with Python, inside Claude's code execution environment, only on the files you attach in the chat.
-- The program uses only Python and a numeric library that are already part of Claude's code execution environment. It reads wav files only.
+- The plugin contains no programs or script files, only written instructions. When you ask for a comparison, Claude measures your files with short code of its own in the chat, inside Claude's code execution environment, using only what that environment already has. The method is described in `skills/compare-voices/references/measuring-method.md`.
 - The plugin never makes AI audio and never changes a voice. It only cuts your own recording into one file per sentence and measures.
 - The plugin does not send your recordings, scripts, or any other data to any outside server. Your recordings and voice data belong to you, and Claude will not send them anywhere without your permission.
 - The plugin contains no recordings, comments, or personal measurements of anyone.

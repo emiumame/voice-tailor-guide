@@ -5,7 +5,6 @@ This is the full source of `measure_voice.py`, as readable Python. It measures a
 Before the first use in a chat, save the code block below, unchanged, as `measure_voice.py` in your own working folder, tell the user in one line that you are saving and running it, and run only that saved copy.
 
 ```python
-#!/usr/bin/env python3
 # measure_voice.py - compare a user's own reading with AI voice takes, sentence by sentence.
 #
 # Part of Voice Tailor. Licensed under the Apache License, Version 2.0.
@@ -354,10 +353,10 @@ def read_script(path):
 
 
 def files_for(folder, n):
-    pat = re.compile(rf"^0*{n}(?:_([^.]+))?\.[A-Za-z0-9]+$")
+    pat = re.compile(r"0*" + str(n) + r"(?:_([^.]+))?\.[A-Za-z0-9]+")
     out = []
     for name in sorted(os.listdir(folder)):
-        mm = pat.match(name)
+        mm = pat.fullmatch(name)
         if mm:
             out.append((mm.group(1) or "", os.path.join(folder, name)))
     return out

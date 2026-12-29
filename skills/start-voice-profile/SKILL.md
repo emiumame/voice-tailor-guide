@@ -1,6 +1,6 @@
 ---
 name: start-voice-profile
-description: Starts a voice profile for a user who wants an AI-generated voice to sound more like their own voice and way of speaking - asks the first questions (language, purpose, whose voice, where recordings may go, which base voice), then gives them an empty preference sheet to fill in. Use when the user wants to set up, start, or update their voice preferences, or to bring a text-to-speech or narration voice closer to how they speak. Requests in any language count.
+description: Starts a voice profile for a user who wants an AI-generated voice to sound more like their own voice and way of speaking - asks the first questions (language, purpose, whose voice, where recordings may go, which base voice), then gives them an empty preference sheet to fill in. Use when the user wants to start or update their voice preferences, or to bring a text-to-speech or narration voice closer to how they speak. Requests in any language count.
 ---
 
 # Start a voice profile

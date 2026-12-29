@@ -32,7 +32,7 @@ See `skills/start-voice-profile/references/preference-sheet.md`. The user fills 
 5. **Separate habit from wobble**: only movements that repeat across several recordings count as "how this person speaks".
 6. **Generate**: make each sentence several times and keep the take that reads correctly and is already closest to the recording. For a word the voice misreads, change how it is spelled or how its pronunciation is written.
 7. **Adjust**: move only by the size of the difference from the recording, in small steps. Stretch or shorten pauses only in silent parts.
-8. **Check by machine**: use speech recognition made for that language to catch misreadings, and measure the items in E again.
+8. **Check again**: listen for misreadings, and measure the items in E again.
 9. **Let the user listen**: play before and after side by side, and ask for the words that bothered them and a few words on how they sounded.
 10. **Record**: add what they said, what was changed, and what did not work to the sheet in C, and use it from the start with the next script.
 

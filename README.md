@@ -25,7 +25,7 @@ It works in any language. Claude checks the rise and fall of pitch through how y
 
 - The plugin contains no script files. It contains the full source of one small Python program, as a readable code block in Markdown: `skills/compare-voices/references/measure-voice-code.md`.
 - When you use it, Claude saves that code to a file in its own working folder and runs it there with Python, inside Claude's code execution environment, only on the files you attach in the chat.
-- The program uses a few open-source Python libraries that read audio and measure pitch and pauses. Claude finds and sets up what it needs in its code environment. If you ask for the optional reading check, Claude also looks for a speech-recognition model for your language on Hugging Face, and tells you which one first.
+- The program uses only Python and a numeric library that are already part of Claude's code execution environment. It reads wav files only.
 - The plugin never makes AI audio and never changes a voice. It only cuts your own recording into one file per sentence and measures.
 - The plugin does not send your recordings, scripts, or any other data to any outside server. Your recordings and voice data belong to you, and Claude will not send them anywhere without your permission.
 - The plugin contains no recordings, comments, or personal measurements of anyone.
@@ -36,8 +36,8 @@ Use your own voice, or a voice whose owner has given permission. Do not use this
 
 ## Requirements
 
-- A Claude plan with code execution turned on. Claude's default network access for code execution is enough to set up what the program needs. The optional reading check also needs access to Hugging Face.
-- Audio files of your own reading and of the AI voice, made in a voice tool of your choice (wav, flac, ogg, m4a or mp3).
+- A Claude plan with code execution turned on.
+- Wav files of your own reading and of the AI voice, made in a voice tool of your choice. If a recording is in another format, save it as wav first.
 
 ## License
 

@@ -13,7 +13,7 @@ Use this skill when the user wants the AI voice they use adjusted toward their o
 
 1. Answer in the language the user writes in.
 2. Read `references/method.md`. Its principles decide every choice here. In this plugin, Claude does not make or change audio: the user makes and changes takes in their own voice tool, with the fixes Claude gives.
-3. Work only on the files the user attached. Do not download anything, and do not send audio anywhere unless the user has said it may go there.
+3. Work only on the files the user attached. Do not send audio anywhere unless the user has said it may go there.
 4. Help only with the user's own voice, or a voice whose owner has given permission. Never help anyone pass as someone else.
 
 ## Steps

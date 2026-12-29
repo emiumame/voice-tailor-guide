@@ -24,10 +24,12 @@ Before the first use in a chat, save the code block below, unchanged, as `measur
 #
 # Where it runs
 #   Claude's code execution environment (Linux, Python 3.10+, ffmpeg, CPU only).
-#   Needs: numpy, scipy, soundfile, librosa (all from PyPI; permissive licenses).
-#   Optional: torch + transformers and a CTC speech-recognition model from
-#   Hugging Face for --asr-model (reading check and finer alignment).
-#   Nothing is sent anywhere. Only the files given on the command line are read.
+#   It uses a few open-source Python libraries with permissive licenses that
+#   read audio and measure pitch; the import lines below show which. Claude
+#   sets up any that are missing in its code environment. The optional
+#   reading check (--asr-model) also loads a CTC speech-recognition model
+#   from Hugging Face, which also gives a finer alignment.
+#   Nothing is sent anywhere. Only the files it is given are read.
 #
 # Files
 #   script.txt   one sentence per line (empty lines are skipped; the n-th
@@ -37,16 +39,17 @@ Before the first use in a chat, save the code block below, unchanged, as `measur
 #   cand/        AI takes, named the same way: 01.wav, or 01_1.wav, 01_2.wav ...
 #   wav, flac and ogg are read directly; m4a, mp3 and others through ffmpeg.
 #
-# Usage
-#   # cut one long recording into sentences at its longest pauses
-#   python measure_voice.py split --audio reading.m4a --script script.txt --out ref --take a
-#
-#   # compare AI takes with the user's reading
-#   python measure_voice.py compare --script script.txt --ref ref --cand cand --out report
-#       [--unit char|word] [--asr-model MODEL_ID] [--only 3,5] [--fmin 60 --fmax 700]
-#
-#   # describe a few candidate voices reading the same sentence (speed, pitch range)
-#   python measure_voice.py voices --text "One short sentence." --unit word cand1.wav cand2.wav
+# Modes
+#   split    cuts one long recording into one file per sentence, at its
+#            longest pauses. Values: --audio (the recording), --script,
+#            --out (folder) and --take (a letter for this take).
+#   compare  compares the AI takes with the user's reading. Values: --script,
+#            --ref, --cand and --out; optional --unit, --asr-model (a model
+#            id), --only (sentence numbers such as 3,5), --fmin and --fmax
+#            (default 60 and 700 Hz).
+#   voices   describes a few candidate voices reading the same sentence
+#            (speed, pitch range, pauses). Values: the audio files, and
+#            optional --text (the sentence) and --unit.
 #
 #   --unit char  counts characters (for languages written without spaces,
 #                such as Japanese, Chinese or Thai); --unit word counts words.
@@ -81,11 +84,11 @@ HOP = 160           # 10 ms frames
 FRAME_S = HOP / SR
 
 
-def need(mod, pip_name=None):
+def need(mod, lib_name=None):
     try:
         return __import__(mod)
     except ImportError:
-        sys.exit(f"Missing Python package '{pip_name or mod}'. Install it with: pip install {pip_name or mod}")
+        sys.exit(f"The Python library '{lib_name or mod}' is missing. Add it to the code environment and run this again.")
 
 
 sf = need("soundfile")

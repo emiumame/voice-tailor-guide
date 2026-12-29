@@ -60,8 +60,8 @@ See `skills/start-voice-profile/references/preference-sheet.md`. The user fills 
 3. The plugin that is shared carries no recordings, comments, or personal measurements of the people who made or used it.
 4. Keep one preference sheet per user, and never mix one user's sheet with another's.
 
-## Tools that have been used (examples only)
+## Kinds of tools that have been used
 Any tools that do the same job will do. When the language changes, use speech recognition made for that language.
-- Base voice: Qwen3-TTS
-- Measuring and adjusting pitch and length: Praat
-- Checking the reading: wav2vec2 (a model for the language in use)
+- Base voice: an open text-to-speech model, or the voice tool the user already uses
+- Measuring and adjusting pitch and length: a speech analysis tool
+- Checking the reading: a speech-recognition model made for the language in use

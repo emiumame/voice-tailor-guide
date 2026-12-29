@@ -1,8 +1,9 @@
 # How to run measure_voice.py
 
-## Install
-`pip install numpy scipy soundfile librosa` (all from PyPI). ffmpeg must be on the system for m4a or mp3 files.
-For the optional reading check: `pip install torch transformers`, and pass `--asr-model` with a CTC speech-recognition model for the user's language from Hugging Face (for example a wav2vec2 model fine-tuned for that language). Check the model's license first, and tell the user which model you will download.
+## What it needs
+- Open-source Python libraries with permissive licenses that read audio files and measure pitch, loudness and pauses. The program's own code shows which ones it loads. Before the first run, Claude checks that they are in its code environment and sets up any that are missing.
+- ffmpeg, for m4a or mp3 files.
+- For the optional reading check only: the libraries that run a speech-recognition model, and a CTC speech-recognition model made for the user's language from Hugging Face, named with `--asr-model`. Claude looks for a model that fits the language, checks its license, and tells the user which model it will use before fetching it.
 
 ## Files
 - `script.txt`: one sentence per line. The n-th non-empty line is sentence n.
@@ -10,10 +11,11 @@ For the optional reading check: `pip install torch transformers`, and pass `--as
 - `cand/`: AI takes, named the same way (`01.wav`, or `01_1.wav`, `01_2.wav`).
 - If the user recorded the whole script in one file, cut it first with `split`. It cuts at the longest pauses, so the user should leave about 2 seconds between sentences. Listen to a few files to check them.
 
-## Commands
-- `split --audio FILE --script script.txt --out ref --take a`
-- `compare --script script.txt --ref ref --cand cand --out report --unit char|word [--asr-model ID] [--only 3,5]`
-- `voices FILE ... [--text "the sentence"] [--unit char|word]`
+## Values to pass
+The program has three modes. Name the mode first, then its values.
+1. `split`: cuts one long recording into one file per sentence. Values: `--audio` (the recording), `--script`, `--out` (the folder, such as `ref`) and `--take` (a letter for this take, such as `a`).
+2. `compare`: compares the AI takes with the user's reading. Values: `--script`, `--ref`, `--cand`, `--out` (such as `report`) and `--unit` (`char` or `word`). Optional: `--asr-model` (a model id), `--only` (sentence numbers, such as `3,5`), `--fmin` and `--fmax`.
+3. `voices`: describes a few candidate voices reading the same sentence (speed, pitch range, pauses). Values: the audio files, and optionally `--text` (the sentence) and `--unit`.
 
 Use `--unit char` for languages written without spaces between words (Japanese, Chinese, Thai), and `--unit word` otherwise. Lower `--fmin` or raise `--fmax` (default 60 to 700 Hz) only if the voice is unusually low or high.
 

@@ -1,8 +1,7 @@
 # How to run measure_voice.py
 
 ## What it needs
-- Open-source Python libraries with permissive licenses that read audio files and measure pitch, loudness and pauses. The program's own code shows which ones it loads. Before the first run, Claude checks that they are in its code environment and sets up any that are missing.
-- ffmpeg, for m4a or mp3 files.
+- Open-source Python libraries with permissive licenses that read audio files (wav, flac, ogg, and also m4a or mp3) and measure pitch, loudness and pauses. The program's own code shows which ones it loads. Before the first run, Claude checks that they are in its code environment and sets up any that are missing.
 - For the optional reading check only: the libraries that run a speech-recognition model, and a CTC speech-recognition model made for the user's language from Hugging Face, named with `--asr-model`. Claude looks for a model that fits the language, checks its license, and tells the user which model it will use before fetching it.
 
 ## Files

@@ -22,7 +22,7 @@ Before the first use in a chat, save the code block below, unchanged, as `measur
 #   speaker's own middle (median), never as absolute Hz.
 #
 # Where it runs
-#   Claude's code execution environment (Linux, Python 3.10+, ffmpeg, CPU only).
+#   Claude's code execution environment (Linux, Python 3.10+, CPU only).
 #   It uses a few open-source Python libraries with permissive licenses that
 #   read audio and measure pitch; the import lines below show which. Claude
 #   sets up any that are missing in its code environment. The optional
@@ -36,7 +36,8 @@ Before the first use in a chat, save the code block below, unchanged, as `measur
 #   ref/         the user's recording, one file per sentence: 01.wav, 02.wav ...
 #                Several takes of a sentence: 01_a.wav, 01_b.wav ...
 #   cand/        AI takes, named the same way: 01.wav, or 01_1.wav, 01_2.wav ...
-#   wav, flac and ogg are read directly; m4a, mp3 and others through ffmpeg.
+#   wav, flac and ogg are read directly; m4a, mp3 and others through a
+#   Python audio decoding library.
 #
 # Modes
 #   split    cuts one long recording into one file per sentence, at its
@@ -70,10 +71,7 @@ import difflib
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 import unicodedata
 
 import numpy as np
@@ -97,18 +95,33 @@ from scipy.ndimage import median_filter  # noqa: E402
 
 # ---------- audio ----------
 
+def decode_other(path):
+    """Read m4a, mp3 and other formats with a Python audio decoding library."""
+    av = need("av")
+    chunks = []
+    try:
+        with av.open(path) as box:
+            stream = box.streams.audio[0]
+            to_mono = av.AudioResampler(format="flt", layout="mono", rate=SR)
+            for frame in box.decode(stream):
+                for part in to_mono.resample(frame):
+                    chunks.append(part.to_ndarray().reshape(-1))
+            for part in to_mono.resample(None):
+                chunks.append(part.to_ndarray().reshape(-1))
+    except Exception as err:
+        sys.exit(f"Cannot read {path} ({err}). Save it as wav, flac or ogg and try again.")
+    if not chunks:
+        sys.exit(f"Cannot read {path}: no sound was found in it.")
+    return np.concatenate(chunks)
+
+
 def load(path):
     """Read any audio file as mono float32 at 16 kHz."""
     try:
         y, sr = sf.read(path, always_2d=True)
         y = y.mean(axis=1)
     except Exception:
-        if not shutil.which("ffmpeg"):
-            sys.exit(f"Cannot read {path}: ffmpeg is needed for this format.")
-        with tempfile.TemporaryDirectory() as d:
-            out = os.path.join(d, "a.wav")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-ac", "1", "-ar", str(SR), out], check=True)
-            y, sr = sf.read(out)
+        y, sr = decode_other(path), SR
     y = y.astype(np.float32)
     if sr != SR:
         y = librosa.resample(y, orig_sr=sr, target_sr=SR)
@@ -203,7 +216,7 @@ class ASR:
         tr = need("transformers")
         self.torch = torch
         self.proc = tr.AutoProcessor.from_pretrained(model_id)
-        self.model = tr.AutoModelForCTC.from_pretrained(model_id).eval()
+        self.model = tr.AutoModelForCTC.from_pretrained(model_id).train(False)
 
     def text(self, y):
         with self.torch.no_grad():
